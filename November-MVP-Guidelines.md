@@ -1,3 +1,18 @@
+The current objective is to ensure functionality is in place for the following, generalized elements:
+
+Organizations 
+ - CRUD campaigns
+ - CRUD activities
+ - CRUD Tasks
+ - request volunteer assignment
+
+Volunteers
+ - sign up
+ - accept/reject
+ - volunteer
+ - see list of tasks
+
+For the time being, HTBox Admins will be in charge of adding and administering organizations.
 
 To find the list of issues for the MVP, visit [the milestone page](https://github.com/HTBox/allReady/milestones/November%20MVP).
 
