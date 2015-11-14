@@ -6,7 +6,7 @@ The allReady application is implemented as a Visual Studio 2015 solution that co
 
 An [ASP.NET 5](http://www.asp.net/vnext) web application provides the front-end web experience for volunteers accessing the allReady web site and the portal used by administrators. The site is powered by ASP.NET MVC 6 using .NET 4.6 and a dependency on .NET 4.5.1. Here's the landing page for the web site: 
 
-![allReady web portal](./docs/media/all-ready-web-app-homepage.jpg)
+![allReady web portal](https://github.com/HTBox/allReady/raw/master/docs/media/all-ready-web-app-homepage.jpg)
 
 The web site relies on the following frameworks: 
 
