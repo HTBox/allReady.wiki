@@ -49,7 +49,7 @@ Authentication of web site mobile app users leverages OAuth 2.0 with credentials
 
 The mobile app project was added to the allReady solution as a [Visual Studio Tools for Apache Cordova](https://www.visualstudio.com/en-us/features/cordova-vs.aspx) project.  
 
-![allReady mobile app](./docs/media/all-ready-mobile-app-ripple.jpg)
+![allReady mobile app](https://github.com/HTBox/allReady/raw/master/docs/media/all-ready-mobile-app-ripple.jpg)
 
 The client app relies on the following frameworks: 
 
