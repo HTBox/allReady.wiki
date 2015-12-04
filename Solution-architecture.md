@@ -157,7 +157,7 @@ The URL of the AllReady web site is set in the **domainUrl** variable in the /ww
 
 ###Run and test locally
 
-Once you have set the required settings either in the config.json file or in the secrets manager, you can run and locally debug the projects. If you have not yet created a SQL Database in Azure, you should use either the in-memory data storage option or `Data:DefaultConnection:LocalConnectionString` as the **connectionStringPath** value in Startup.cs.
+Once you have set the required settings either in the config.json file or in the secrets manager, you can run and locally debug the projects. If you have not yet created a SQL Database in Azure, you should use `Data:DefaultConnection:LocalConnectionString` as the **connectionStringPath** value in Startup.cs.
 
 Currently there are hardcoded user accounts for limited testing (this will of course be changed soon)  For now:
 "DefaultAdminUsername": "Administrator@example.com", 
@@ -179,7 +179,7 @@ Once you have created your web app, you must create the required app settings. T
 
 ####Create SQL Database
 
-The next step is to create a new Azure SQL Database. To learn how to do this, see [Create your first Azure SQL Database](https://azure.microsoft.com/en-us/documentation/articles/sql-database-get-started/). Once you have created your database in Azure, make sure that `Data:DefaultConnection:UseInMemory` is set to false (or not set at all) and that `Data:DefaultConnection:AzureConnectionString` is set as the **connectionStringPath** value in Startup.cs. 
+The next step is to create a new Azure SQL Database. To learn how to do this, see [Create your first Azure SQL Database](https://azure.microsoft.com/en-us/documentation/articles/sql-database-get-started/). Once you have created your database in Azure, make sure that `Data:DefaultConnection:AzureConnectionString` is set as the **connectionStringPath** value in Startup.cs. 
 
 **Note:** If you have created a firewall exception for your local computer, you can use this connection even when running on a local machine. For more information, see [Step 5: Configure the firewall](https://azure.microsoft.com/en-us/documentation/articles/sql-database-get-started/#step-5-configure-the-firewall).
 
