@@ -93,7 +93,7 @@ Configuration settings are accessed at startup using the **Configuration** prope
 These topics show you how to use the secrets manager for app settings when running locally and how to add app settings in your web app in the Azure portal: 
 
 + [Safe Storage of Application Secrets](http://docs.asp.net/en/latest/security/app-secrets.html) 
-+ [Enabling authentication using external providers](http://docs.asp.net/en/latest/security/sociallogins.html#use-secretmanager-to-store-facebook-appid-and-appsecret)
++ [Enabling authentication using external providers](http://docs.asp.net/en/latest/security/authentication/sociallogins.html#use-secretmanager-to-store-facebook-appid-and-appsecret)
 + [Configure web apps in Azure App Service](https://azure.microsoft.com/en-us/documentation/articles/web-sites-configure/#application-settings)
 
 The following app settings are used by the project.   
