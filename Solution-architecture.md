@@ -73,7 +73,7 @@ This section will help you get up-and-running with the allReady solution.
 
 You will need the following to be able to run the allReady solution locally:
 
-+ Visual Studio 2015, the tools for Apache Cordova (which are included in the latest Visual Studio release) and optionally the [emulator](https://www.visualstudio.com/en-us/features/msft-android-emulator-vs.aspx) for Android apps. All of the needed tools are supported by all versions of Visual Studio 2015 including the free Community Edition.  [Download Visual Studio 2015.](https://www.visualstudio.com/downloads/download-visual-studio-vs)
++ Visual Studio 2015, the F# Visual Studio tools, the tools for Apache Cordova (which are included in the latest Visual Studio release) and optionally the [emulator](https://www.visualstudio.com/en-us/features/msft-android-emulator-vs.aspx) for Android apps. All of the needed tools are supported by all versions of Visual Studio 2015 including the free Community Edition.  [Download Visual Studio 2015.](https://www.visualstudio.com/downloads/download-visual-studio-vs)
 
 + To use ASP.NET 5 RC1 with Visual Studio 2015, you will need to download and install the ASP.NET 5 runtime and tooling https://docs.asp.net/en/latest/getting-started/installing-on-windows.html#install-asp-net-5-with-visual-studio.
 
