@@ -160,10 +160,11 @@ The URL of the AllReady web site is set in the **domainUrl** variable in the /ww
 Once you have set the required settings either in the config.json file or in the secrets manager, you can run and locally debug the projects. If you have not yet created a SQL Database in Azure, you should use `Data:DefaultConnection:LocalConnectionString` as the **connectionStringPath** value in Startup.cs.
 
 Currently there are hardcoded user accounts for limited testing (this will of course be changed soon)  For now:
-"DefaultAdminUsername": "Administrator@example.com", 
-"DefaultAdminPassword": "YouShouldChangeThisPassword1!", 
-"DefaultUsername": "User@example.com", 
-"DefaultTenantUsername": "tenant@example.com", 
+
+- "DefaultAdminUsername": "Administrator@example.com"
+- "DefaultAdminPassword": "YouShouldChangeThisPassword1!" (all accounts use this default password)
+- "DefaultUsername": "User@example.com"
+- "DefaultOrganizationUsername": "organization@example.com"
 
 ###Deploy to Azure
 
