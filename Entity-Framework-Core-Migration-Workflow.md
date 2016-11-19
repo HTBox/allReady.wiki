@@ -1,21 +1,11 @@
 #Working with Migrations on AllReady
 
-If you are going to be making changes to the database you'll need to make use of EF7 migrations. 
-
-##Preparing to perform migrations
-
-From the project directory at a command line, you will need to make sure that you are using the correct version of DNX:
-
-    dnvm use 1.0.0-beta8
-
-You'll also want to restore your packages as follows:
-
-    dnu restore
+If you are going to be making changes to the database you'll need to make use of EF Core migrations. 
 
 ## Adding migrations to the project
-You will add migrations from the commandline as, at the moment, there are no tooling options in VS.  Typically a migration looks like so:
+You will add migrations from the commandline as, at the moment, there are no tooling options in VS.  Typically a migration looks like so, from the project directory:
 
-    dnx ef migrations add _IntentOfTheMigration_
+    dotnet ef migrations add _IntentOfTheMigration_
 
 ## Suggested workflow
 Before completing your pull request, we have found that it is easiest to avoid merge conflicts with the following steps. This ensures that your migration is created and executed in the correct order.
