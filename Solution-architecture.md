@@ -43,7 +43,7 @@ The allReady web project is designed to be hosted in Microsoft Azure. The follow
 
 ####Authentication
 
-Authentication of web site mobile app users leverages OAuth 2.0 with credentials from external authentication providers such as Facebook, Twitter, or Microsoft. Users can use their existing social media accounts to sign into the web site or mobile app. For more information, see [Enabling authentication using external providers](http://docs.asp.net/en/latest/security/sociallogins.html). 
+Authentication of web site mobile app users leverages OAuth 2.0 with credentials from external authentication providers such as Facebook, Twitter, Google or Microsoft. Users can use their existing social media accounts to sign into the web site or mobile app. For more information, see [Enabling authentication using external providers](http://docs.asp.net/en/latest/security/sociallogins.html). 
 
 ###Cross-platform mobile app
 
