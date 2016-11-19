@@ -3,7 +3,7 @@
 If you are going to be making changes to the database you'll need to make use of EF Core migrations. 
 
 ## Adding migrations to the project
-You will add migrations from the commandline as, at the moment, there are no tooling options in VS.  Typically a migration looks like so, from the project directory:
+You will add migrations from the commandline as, at the moment, there are no tooling options in VS.  Typically a migration looks like so, from the `AllReadyApp/Web-App/AllReady` directory:
 
     dotnet ef migrations add _IntentOfTheMigration_
 
