@@ -71,11 +71,7 @@ This section will help you get up-and-running with the allReady solution.
 
 ###Prerequisites 
 
-You will need the following to be able to run the allReady solution locally:
-
-+ Visual Studio 2015, the F# Visual Studio tools, the tools for Apache Cordova (which are included in the latest Visual Studio release) and optionally the [emulator](https://www.visualstudio.com/en-us/features/msft-android-emulator-vs.aspx) for Android apps. All of the needed tools are supported by all versions of Visual Studio 2015 including the free Community Edition.  [Download Visual Studio 2015.](https://www.visualstudio.com/downloads/download-visual-studio-vs)
-
-+ To use ASP.NET 5 RC1 with Visual Studio 2015, you will need to download and install the ASP.NET 5 runtime and tooling https://docs.asp.net/en/latest/getting-started/installing-on-windows.html#install-asp-net-5-with-visual-studio.
+You will need several prerequisites in order to run the allReady solution locally.  Please see the [Prerequisite Install Guide](https://github.com/HTBox/allReady/blob/master/docs/prerequisite_install_guide/prerequisite_install_guide.md) for details on what to download, install and configure to get started.
 
 You will need the following to be able to run the allReady solution in Azure:
 + An active Microsoft Azure account to deploy the web app. You can sign-up for a free trial of Azure [here](https://azure.microsoft.com/en-us/pricing/free-trial/).
