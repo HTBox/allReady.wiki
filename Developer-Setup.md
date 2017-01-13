@@ -2,7 +2,7 @@ As we move to support cross platform development on .NET Core all developers wil
 
 **Steps for .NET Core version**
 
-1. Visit https://www.microsoft.com/net/download/core#/current and download the latest SDK for your platform - Currently 1.1
+1. Visit https://www.microsoft.com/net/download/core#/current and download the latest LTS SDK for your platform - Currently 1.0.3
 
 2. Install the SDK
 
