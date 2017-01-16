@@ -128,8 +128,10 @@ dotnet ef database update
 Now run the app with:
 
 ```
-dotnet run
+ASPNETCORE_ENVIRONMENT=Development dotnet run
 ```
+
+Setting the environment variable `ASPNETCORE_ENVIRONMENT=Development` gives us more useful error messages in the app for diagnosis during development.
 
 ## Troubleshooting
 
