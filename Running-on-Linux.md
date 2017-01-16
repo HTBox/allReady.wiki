@@ -89,6 +89,7 @@ cd ../Web-App/AllReady
 dotnet build 
 ```
 
+
 ## Setup the DB
 
 The connection string to the database needs to be tweaked in order to
@@ -157,3 +158,14 @@ then try running a find and replace on the code, with
 `Central Standard Time` being replaced to `GMT`.
 This is just a temporary fix until the main repo is updated
 to resolve this issue.
+
+### Bad CSS
+
+If your front-end dependencies seem mangled:
+
+```
+npm install
+bower install
+gulp clean
+gulp min
+```
