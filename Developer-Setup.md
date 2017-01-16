@@ -16,3 +16,7 @@ As we move to support cross platform development on .NET Core all developers wil
 
 **Possible issues**
 In some cases; things can get a bit messed up in VS and even with a clean, things are left around. If you have any problems, try a fresh clean and then navigate to the project folder and delete the obj and bin folders manually. Then run a nuget restore and rebuild the solution.
+
+## Running on Linux
+
+Please see [[Running on Linux]] for advice on getting set up on Linux.
