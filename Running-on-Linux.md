@@ -111,11 +111,23 @@ permissions:
 2> go
 ```
 
-In `config.json`, update the `Data/DefaultConnection/ConnectionString`
-and `Data/HangfileConnection/ConnectionString` settings to something
-like:
+Create a file locally called `config.Development.json` containing:
 
-> "ConnectionString": "Server=localhost;Database=AllReady;User ID=AllReadyAdmin;Password=p4ssw0rd!;MultipleActiveResultsets=true;"
+```
+{
+  "Data": {
+    "DefaultConnection": {
+      "ConnectionString": "Server=localhost;Database=AllReady;User ID=AllReadyAdmin;Password=p4ssw0rd!;MultipleActiveResultsets=true;"
+    },
+    "HangfireConnection": {
+      "ConnectionString": "Server=localhost;Database=AllReady;User ID=AllReadyAdmin;Password=p4ssw0rd!;MultipleActiveResultsets=true;"
+    }
+  }
+}
+```
+
+Note we're using the `Development` environment so we'll need to prefix our commands with
+`ASPNETCORE_ENVIRONMENT=Development`
 
 Now we can run the database migrations:
 
