@@ -121,13 +121,14 @@ These settings are the credentials for the app registrations of the social media
 
 | **Key value**                                  | **Description**                                          |
 |------------------------------------------------|----------------------------------------------------------|
-| `Authentication:Facebook:AppId`                | The ID of the Facebook app registration. For more information, see [Register your apps for Facebook](https://azure.microsoft.com/en-us/documentation/articles/mobile-services-how-to-register-facebook-authentication/) |
+| `Authentication:Facebook:AppId`                | The ID of the Facebook app registration. For more information, see [Register your apps for Facebook](https://docs.microsoft.com/en-gb/aspnet/core/security/authentication/social/facebook-logins) |
 | `Authentication:Facebook:AppSecret`            | The shared secret for the Facebook registration.         |
-| `Authentication:Twitter:ConsumerKey`           | The consumer key of the Twitter app registration. For more information, see [Register your apps for Twitter](https://azure.microsoft.com/en-us/documentation/articles/mobile-services-how-to-register-twitter-authentication/) |
+| `Authentication:Twitter:ConsumerKey`           | The consumer key of the Twitter app registration. For more information, see [Register your apps for Twitter](https://docs.microsoft.com/en-gb/aspnet/core/security/authentication/social/twitter-logins) |
 | `Authentication:Twitter:ConsumerSecret`        | The shared secret for the Twitter consumer key.          |
-| `Authentication:MicrosoftAccount:ClientId`     | The client ID of the Microsoft account app registration. For more information, see [Register your apps for Microsoft account](https://azure.microsoft.com/en-us/documentation/articles/mobile-services-how-to-register-microsoft-authentication/) |
+| `Authentication:MicrosoftAccount:ClientId`     | The client ID of the Microsoft account app registration. For more information, see [Register your apps for Microsoft account](https://docs.microsoft.com/en-gb/aspnet/core/security/authentication/social/microsoft-logins/) |
 | `Authentication:MicrosoftAccount:ClientSecret` | The shared secret of the Microsoft account registration. |
-
+| `Authentication:Google:ClientId`     | The client ID of the Google account app registration. For more information, see [Register your apps for Google](https://docs.microsoft.com/en-gb/aspnet/core/security/authentication/social/google-logins) |
+| `Authentication:Google:ClientSecret` | The shared secret of the Google account registration. |
 All of these settings should be stored in the secrets manager.
 
 ####Connected service settings
