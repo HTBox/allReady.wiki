@@ -27,7 +27,7 @@ The web site relies on the following frameworks:
 
 ####REST APIs
 
-The same ASP.NET 5 project also exposes a set of Web APIs which are part of the MVC 6 framework. These REST APIs are used by both the web site and the Cordova mobile app. 
+The same ASP.NET Core project also exposes a set of Web APIs which are part of the MVC framework. These REST APIs are used by both the web site and the Cordova mobile app. 
 
 ####Data layer
 
