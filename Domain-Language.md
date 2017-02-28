@@ -7,7 +7,7 @@ A campaign is the top level of management for a focused initiative. In our pilot
 # Event #
 Events allow components of a campaign to start to be broken down into logical and time bounded units. An Campaign is likely to have multiple events through it's lifetime. For example, there may be an Event to raise awareness of a campaign and with a goal of signing up volunteers for future events. This type of event is considered a "Rally" event. The second type of event is an "Itinerary" event which includes the ability to manage more complex deployments. Itinerary events are designed to support enhanced planning of external requests, with assignments to teams of volunteers.
 
-# Task #
+# Volunteer Task #
 Any Event can have one or more Tasks defined. This allows the granular planning of the Event act ivies. For a Rally Event this could include a task to setup at the start of the event, a task to recruit volunteers and a task to clean up after the event. This allows finer management of the event. Tasks are the unit of signup for volunteers.
 
 # Volunteer #
