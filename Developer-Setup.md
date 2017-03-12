@@ -2,9 +2,9 @@ As we move to support cross platform development on .NET Core all developers wil
 
 **Steps for .NET Core version**
 
-1. [Download](https://www.microsoft.com/net/download/core#/lts) the Long Term Support (LTS) version of the SDK (_currently 1.0.3_) for your platform.
+1. [Download](https://www.microsoft.com/net/download/core#/lts) and install the Long Term Support (LTS) version of the SDK (_currently 1.0.3_) for your platform.
 
-2. Install the SDK
+2. [Download](http://download.microsoft.com/download/6/D/8/6D8381B0-03C1-4BD2-AE65-30FF0A4C62DA/TS2.1-dev14update3-20161206.2/TypeScript_Dev14Full.exe) and install _TypeScript 2.1.4_ for Visual Studio 2015.
 
 3. Open the AllReady Solution
 
