@@ -1,78 +1,170 @@
-This page documents the steps required and some gotchas for getting the 
-code up and running on Linux.  
+Development Installation Instructions for allReady 
+======================================
 
-(The instructions are currently 
-specific to Ubuntu 16.04 and only tested there, but should be
-easily transferrable to other distros).
+This installation guide was built and tested for Ubuntu 16.04 with the latest updates as of March 6th 2017 and should work with future version of Ubuntu
 
-## Prerequisites
+Required Dependencies
+---------------------
 
-### Install .NET Core
+- Dotnet Core SDK
+- Microsoft SQL Server\*
+- NodeJS/NPM
+- Bower
 
-If you don't have it already, follow the instructions at:
-https://www.microsoft.com/net/core#linuxredhat to install .NET Core.
+\* Microsoft SQL Server is optional if you choose to use a database hosted using Microsoft Azure
 
-On Ubuntu I installed the following:
+--------------------------------------------
 
+Installing .NET Core SDK
+--------------------------
+
+Instructions for installing .NET Core on Ubuntu linux from microsoft can be found [here](https://www.microsoft.com/net/core#linuxubuntu).
+
+For Ubuntu 16.04 run each of these commands in a terminal:
+
+```bash
+sudo sh -c 'echo "deb [arch=amd64] https://apt-mo.trafficmanager.net/repos/dotnet-release/ xenial main" > /etc/apt/sources.list.d/dotnetdev.list'
+sudo apt-key adv --keyserver hkp://keyserver.ubuntu.com:80 --recv-keys 417A0893
+sudo apt-get update
 ```
-sudo apt install dotnet-dev-1.0.0-preview2-1-003177
+
+These commands update your local package lists. Then install the .NET Core by running: 
+
+```bash
+sudo apt-get install dotnet-dev-1.0.0-preview2.1-003177
 ```
 
-If when running the code, you get errors similar to the following:
+Additionally install Microsfot.NETCore.App version 1.0.3.
 
-> The specified framework 'Microsoft.NETCore.App', version '1.0.3' was not found.
-
-Then try installing the version it is requesting, e.g.:
-
-```
-sudo apt install dotnet-sharedframework-microsoft.netcore.app-1.0.3
+```bash
+sudo apt-get install dotnet-sharedframework-microsoft.netcore.app-1.0.3
 ```
 
-### Get a SQL Server database
 
-The options are to point at a SQL Server database in Azure, or to install
-SQL Server for Linux locally.
+Setting up a SQL Server database
+--------------------------------
 
-#### Installing SQL Server locally
+### Option 1: Installing SQL Server locally
 
-See the instructions at: https://docs.microsoft.com/en-us/sql/linux/sql-server-linux-setup-ubuntu
+**To install Microsoft SQL Server locally your machine must have at least 3.25 gigabytes of RAM. If your machine has <= 3.25 GB of RAM you will not be able to install Microsoft SQL Server using this guide.**
 
+More detailed instructions for installing SQL Server locally can be found [here](https://docs.microsoft.com/en-us/sql/linux/sql-server-linux-setup-ubuntu)
+To install the mssql-server Package on Ubuntu, follow these steps:
+
+1. Install tools that are necssary for installing Microsoft SQL Server:
+
+```bash
+sudo apt-get install curl
 ```
+
+1. Import the public repository GPG keys:
+
+```bash
 curl https://packages.microsoft.com/keys/microsoft.asc | sudo apt-key add -
+```
+
+2. Register the Microsoft SQL Server Ubuntu repository:
+
+```bash
 curl https://packages.microsoft.com/config/ubuntu/16.04/mssql-server.list | sudo tee /etc/apt/sources.list.d/mssql-server.list
-sudo apt update
-sudo apt install -y mssql-server
-sudo /opt/mssql/bin/sqlservr-setup
 ```
 
-Also get the SQL Server command line tools.
+3. Run the following commands to install SQL Server:
 
+```bash
+sudo apt-get update
+sudo apt-get install -y mssql-server
 ```
+
+4. After the package installation finishes, run mssql-conf setup and follow the prompts. Make sure to specify a strong password for the SA account (Minimum length 8 characters, including uppercase and lowercase letters, base 10 digits and/or non-alphanumeric symbols).
+
+```bash
+sudo /opt/mssql/bin/mssql-conf setup
+```
+
+5. Once the configuration is done, verify that the service is running:
+
+```bash
+systemctl status mssql-server
+```
+
+#### Install SQL Server command line tools
+
+You can install the SQL Server commandline tools with the following commands:
+
+```bash
 curl https://packages.microsoft.com/config/ubuntu/16.04/prod.list | sudo tee /etc/apt/sources.list.d/msprod.list
-sudo apt update 
-sudo apt install mssql-tools unixodbc-dev-utf16
+sudo apt-get update
+sudo apt-get install mssql-tools
 ```
 
-### Get VSCode
+### Option 2: Using Microsoft Azure to host a SQL Server DB for you
+Create a free trial Microsoft Azure account at https://azure.microsoft.com/en-us/free/
 
-We can of course use any text editor for working with the code, but VS Code has
-good support for C# projects, as well as an extension for working with MS SQL.
+After creating an account and subscribing to the freetrial service navigate to the Microsoft Azure portal. 
 
-## Get the code
+From the portal you can click on New(green plus sign) > Databases > SQL Database and begin to create the allReady database. 
 
-Fork the AllReady repo on Github and clone it locally:
+You can name your database whatever you'd like however for this guide we will be calling it 'allReadyDev'. When creating the database you will create a server for the database as well. Be sure to remember what your servername is as well as the admin account username and password. 
 
+After creating the database and server it will be deployed and you will then be able to access it. 
+
+Installing NodeJS and NPM
+--------------------------
+
+NodeJS and NPM can be installed by adding the nodejs PPA and using apt-get. More detailed instructions can be found [here](https://tecadmin.net/install-latest-nodejs-npm-on-ubuntu/)
+
+1. Add nodejs PPA and update apt-get sources
+
+```bash
+sudo apt-get install python-software-properties
+curl -sL https://deb.nodesource.com/setup_7.x | sudo -E bash -
+sudo apt-get update
 ```
-git clone https://github.com/<youraccount>/AllReady
+
+2. Install nodejs and npm
+
+```bash
+sudo apt-get install nodejs
 ```
 
-## Build the code
+
+Installing Bower
+----------------
+
+With NPM installed we can install Bower using
+
+```bash
+sudo npm install -g bower
+```
+
+Building allReady
+=================
+
+### Get the code
+To set up the allReady development environment you will need to get the code from github. If you plan to contribute to allReady you should first fork the repository so that you have your own personal copy of the codebase to work with. 
+
+If you do not have git installed, you can install git with:
+
+```bash
+sudo apt-get install git
+```
+
+Once forked, you can clone the repository by typing:
+
+```bash
+git clone https://github.com/<Your Username>/allReady.git
+```
+
+### Buidling the Web-app
+
+After getting the code you can begin by restoring the project.
 
 Navigate into the top-level directory and do a restore:
 
 ```
 cd AllReady
-dotnet restore 
+dotnet restore
 ```
 
 Then navigate into the AllReadyApp.Core and build.
@@ -86,11 +178,11 @@ Now build the webapp:
 
 ```
 cd ../Web-App/AllReady
-dotnet build 
+dotnet build
 ```
 
 
-## Setup the DB
+## Setup the DB hosted locally
 
 The connection string to the database needs to be tweaked in order to
 point at our SQL Server database.
@@ -98,12 +190,14 @@ point at our SQL Server database.
 Note that SQL Server on Linux doesn't have integrated security, so you
 will need to create and specify a user to login to the DB with.
 
+To log into the Server Admin account (SA) use the password that you created when you installed SQL Server and ran the setup script.
+
 If you set up SQL Server for Linux, run the `sqlcmd` program and
 create a login and a user and give that user `CREATE DATABASE`
-permissions: 
+permissions:
 
 ```
-/opt/mssql-tools/bin/sqlcmd-13.0.1.0 -U SA -P 's4p4ss!'
+/opt/mssql-tools/bin/sqlcmd -U SA 
 1> create login AllReadyAdmin with password = 'p4ssw0rd!';
 2> go
 1> create user AllReadyAdmin for login AllReadyAdmin;
@@ -111,6 +205,8 @@ permissions:
 1> grant create database to AllReadyAdmin;
 2> go
 ```
+
+While in allready/AllReadyApp/Web-App/Allready:
 
 Create a file locally called `config.Development.json` containing:
 
@@ -130,15 +226,46 @@ Create a file locally called `config.Development.json` containing:
 Note we're using the `Development` environment so we'll need to prefix our commands with
 `ASPNETCORE_ENVIRONMENT=Development`
 
-Now we can run the database migrations:
+
+## Setup the DB hosted using Microsoft Azure
+
+The connection string to the database needs to be tweaked in order to
+point at our SQL Server database.
+
+While in allready/AllReadyApp/Web-App/Allready:
+
+Create a file locally called `config.Development.json` containing:
 
 ```
-dotnet ef database update
+{
+  "Data": {
+    "DefaultConnection": {
+      "ConnectionString": "Server=<location of azure server>;Database=AllReadyDev;User ID=<AdminLogin>;Password=<AdminPassword>;MultipleActiveResultsets=true;"
+    },
+    "HangfireConnection": {
+      "ConnectionString": "Server=<location of azure server>;Database=AllReadyDev;User ID=<AdminLogin>;Password=<AdminPassword>;MultipleActiveResultsets=true;"
+    }
+  }
+}
 ```
 
-## Running the app
+Note we're using the `Development` environment so we'll need to prefix our commands with
+`ASPNETCORE_ENVIRONMENT=Development`
 
-Now run the app with:
+Additionally, be sure to add a rule to the firewall settings for the azure DB to allow the ipaddress of the machine you are running allready on. 
+
+## Building NPM and Bower packages
+
+From within `./AllReadyApp/Web-App/AllReady/` run:
+
+```bash
+npm install
+bower install
+```
+
+## Running the web-app
+
+Now, from within allready/AllReadyApp/Web-App/Allready run the app with:
 
 ```
 ASPNETCORE_ENVIRONMENT=Development dotnet run
@@ -152,7 +279,7 @@ Setting the environment variable `ASPNETCORE_ENVIRONMENT=Development` gives us m
 
 If you are getting errors such as:
 
-> The time zone ID 'Central Standard Time' was not found on the local computer. 
+> The time zone ID 'Central Standard Time' was not found on the local computer.
 
 then try running a find and replace on the code, with
 `Central Standard Time` being replaced to `GMT`.
@@ -161,7 +288,7 @@ to resolve this issue.
 
 ### Bad CSS
 
-If your front-end dependencies seem mangled:
+If your front-end dependencies seem mangled, from within the ./AllReadyApp/Web-App/AllReady/:
 
 ```
 npm install
@@ -169,3 +296,7 @@ bower install
 gulp clean
 gulp min
 ```
+
+### Errors and exceptions stating 'The keyword 'integrated security' is not supported on this platform.'
+
+Be sure that when you try to run the web application from the command line you prefix all commands with `ASPNETCORE_ENVIRONMENT=Development` so that your config.Development.json file is read and loaded. In that file the credentials that you supplied are used to connect to the database which is required when accessing a SQL server DB from linux. 
