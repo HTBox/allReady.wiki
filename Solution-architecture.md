@@ -1,4 +1,4 @@
-##Solution architecture
+## Solution architecture
 
 The allReady application is implemented as a Visual Studio 2015 solution that contains two projects: an ASP.NET Core project that serves the web site and admin portal, and a cross-platform Cordova app project. The web application also exposes REST APIs used by the mobile app to access data.
 
@@ -11,7 +11,7 @@ The allReady application is implemented as a Visual Studio 2015 solution that co
 	+ [Run and test locally](#run-and-test-locally)
 	+ [Deploy to Azure](#deploy-to-azure)
 
-###Web Application
+### Web Application
 
 An [ASP.NET Core](http://www.asp.net/core) web application provides the front-end web experience for volunteers accessing the allReady web site and the portal used by administrators. The site is powered by ASP.NET Core 1.0 using .NET Core 1.0. Here's the landing page for the web site: 
 
@@ -25,15 +25,15 @@ The web site relies on the following frameworks:
 + [jQuery](http://jquery.com/): ubiquitous JavaScript library
 + [Knockout](http://knockoutjs.com/): MVVM bindings 
 
-####REST APIs
+#### REST APIs
 
 The same ASP.NET Core project also exposes a set of Web APIs which are part of the MVC framework. These REST APIs are used by both the web site and the Cordova mobile app. 
 
-####Data layer
+#### Data layer
 
 Data is stored in a database that is accessed by the ASP.NET application using Entity Framework Core 1.0. 
 
-####Cloud services
+#### Cloud services
 
 The allReady web project is designed to be hosted in Microsoft Azure. The following services are used by this application when running in Azure:
 
@@ -41,11 +41,11 @@ The allReady web project is designed to be hosted in Microsoft Azure. The follow
 + [SQL Database](https://azure.microsoft.com/en-us/documentation/services/sql-database/): storage of relational data.
 + [Storage](https://azure.microsoft.com/en-us/documentation/services/storage/): storage of uploaded BLOB data.
 
-####Authentication
+#### Authentication
 
 Authentication of web site mobile app users leverages OAuth 2.0 with credentials from external authentication providers such as Facebook, Twitter, Google or Microsoft. Users can use their existing social media accounts to sign into the web site or mobile app. For more information, see [Enabling authentication using external providers](https://docs.microsoft.com/en-us/aspnet/core/security/authentication/social/index). 
 
-###Cross-platform mobile app
+### Cross-platform mobile app
 
 The mobile app project was added to the allReady solution as a [Visual Studio Tools for Apache Cordova](https://www.visualstudio.com/en-us/features/cordova-vs.aspx) project.  
 
@@ -65,18 +65,18 @@ The app accesses the [Web API](http://www.asp.net/web-api) exposed by the web ap
 
 Users can sign-in with supported social providers such as their Facebook, Twitter, or Microsoft. You must configure each of these providers for the mobile app separately, as described in the next section.
 
-##Get started with the allReady solution
+## Get started with the allReady solution
 
 This section will help you get up-and-running with the allReady solution.
 
-###Prerequisites 
+### Prerequisites 
 
 You will need several prerequisites in order to run the allReady solution locally.  Please see the [Prerequisite Install Guide](https://github.com/HTBox/allReady/blob/master/docs/prerequisite_install_guide/prerequisite_install_guide.md) for details on what to download, install and configure to get started.
 
 You will need the following to be able to run the allReady solution in Azure:
 + An active Microsoft Azure account to deploy the web app. You can sign-up for a free trial of Azure [here](https://azure.microsoft.com/en-us/pricing/free-trial/).
 
-###Configure the web project
+### Configure the web project
 
 The AllReady project relies on configuration settings at runtime, such as whether to use a local database or an Azure SQL Database for data storage, whether to load sample data, default accounts information, and credentials for connecting to other services. These setting values can be stored in the project's config.json file. However, doing this makes it easier to accidentally expose secrets. ASP.NET 5 includes a secrets manager tool, and you should instead use this to locally store settings in your user account. When you publish the project to Azure Web Apps, you will need to set these same values as app settings in your web app.
 
@@ -94,7 +94,7 @@ These topics show you how to use the secrets manager for app settings when runni
 
 The following app settings are used by the project.   
 
-####General settings
+#### General settings
 
 These settings control how the web app stores and seeds data:
 
@@ -102,7 +102,7 @@ These settings control how the web app stores and seeds data:
 |------------------------------------------------|----------------------------------------------------------|
 | `General:SiteBaseUrl`           | Used when creating links (when composing emails). Set by default as localhost:33310 but should be overridden in deployments.   |
 
-####Data settings
+#### Data settings
 
 These settings control how the web app stores and seeds data:
 
@@ -115,7 +115,7 @@ These settings control how the web app stores and seeds data:
 
 Settings in **bold** should be stored in the secrets manager.
 
-####Authentication settings
+#### Authentication settings
 
 These settings are the credentials for the app registrations of the social media platforms supported for authentication:
 
@@ -131,7 +131,7 @@ These settings are the credentials for the app registrations of the social media
 | `Authentication:Google:ClientSecret` | The shared secret of the Google account registration. |
 All of these settings should be stored in the secrets manager.
 
-####Connected service settings
+#### Connected service settings
 
 The following settings enable the web app to connect to other services:
 
@@ -148,11 +148,11 @@ The following settings enable the web app to connect to other services:
 
 All of these settings should be stored in the secrets manager.
 
-###Configure the mobile app project
+### Configure the mobile app project
 
 The URL of the AllReady web site is set in the **domainUrl** variable in the /www/app/services.js file.
 
-###Run and test locally
+### Run and test locally
 
 Once you have set the required settings either in the config.json file or in the secrets manager, you can run and locally debug the projects. If you have not yet created a SQL Database in Azure, you should use `Data:DefaultConnection:LocalConnectionString` as the **connectionStringPath** value in Startup.cs.
 
@@ -163,24 +163,24 @@ Currently there are hardcoded user accounts for limited testing (this will of co
 - "DefaultUsername": "User@example.com"
 - "DefaultOrganizationUsername": "organization@example.com"
 
-###Deploy to Azure
+### Deploy to Azure
 
 The AllReady project is designed to run hosted in Azure. The following sections describes the steps needed to get the AllReady web app running in Azure as you develop. Note that App Service Mobile Apps are currently available in the [Azure Preview Portal](https://portal.azure.com/).
 
 **Note:** Again as with config, we will be hosting test and production instances of the application in the near future for tester contributors looking for instances of the application to test against and for others to reference.  The instructions here are for self hosting in your own trial instance, if you choose, during development.  However-- our goal is for all development to be able to be performed locally with alternatives or emulators for the online pieces.
 
-####Create an Azure Web app
+#### Create an Azure Web app
 
 To publish the AllReady project to Azure, you must first create a new web app in an Azure App Service environment. To learn how to do this, see [How to Create a Web App in an App Service Environment](https://azure.microsoft.com/en-us/documentation/articles/app-service-web-how-to-create-a-web-app-in-an-ase/).
 
 Once you have created your web app, you must create the required app settings. To run the site, you must create a connection string setting for `Data:DefaultConnection:AzureConnectionString`. To learn how to do this, see [Configure web apps in Azure App Service](https://azure.microsoft.com/en-us/documentation/articles/web-sites-configure/#application-settings).
 
-####Create SQL Database
+#### Create SQL Database
 
 The next step is to create a new Azure SQL Database. To learn how to do this, see [Create your first Azure SQL Database](https://azure.microsoft.com/en-us/documentation/articles/sql-database-get-started/). Once you have created your database in Azure, make sure that `Data:DefaultConnection:AzureConnectionString` is set as the **connectionStringPath** value in Startup.cs. 
 
 **Note:** If you have created a firewall exception for your local computer, you can use this connection even when running on a local machine. For more information, see [Step 5: Configure the firewall](https://azure.microsoft.com/en-us/documentation/articles/sql-database-get-started/#step-5-configure-the-firewall).
 
-####Publish to Azure
+#### Publish to Azure
 
 Once you have your web app configured, you can publish the project to Azure. For more information, see [Deploy a web app in Azure App Service](https://azure.microsoft.com/en-us/documentation/articles/web-sites-deploy/).
