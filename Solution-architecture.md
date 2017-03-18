@@ -57,7 +57,7 @@ The client app relies on the following frameworks:
 + [Apache Cordova](http://cordova.apache.org/): cross-platform device deployment, including these plugins:
 	+ [Whitelist](https://github.com/apache/cordova-plugin-whitelist)
 	+ [InAppBrowser](https://github.com/apache/cordova-plugin-inappbrowser)
-	+ [BarcodeScaner](https://github.com/phonegap/phonegap-plugin-barcodescanner)
+	+ [BarcodeScanner](https://github.com/phonegap/phonegap-plugin-barcodescanner)
 + [Ionic](http://ionicframework.com/): enhancements for Cordova apps
 + [Moment.js](http://momentjs.com/): working with date-time values
 
