@@ -6,14 +6,14 @@ This installation guide was built and tested for Mac OS X Sierra with the latest
 Required Dependencies
 ---------------------
 - Homebrew
-- Dotnet Core SDK
+- .NET Core SDK
 - Microsoft SQL Server\*
 - Docker\*
 - Git
 - NodeJS/NPM
 - Bower
 
-\* Microsoft SQL Server and its dependencies are optional if you choose to use a database hosted using Microsoft Azure
+\* \- Microsoft SQL Server and its dependencies are optional if you choose to use a database hosted using Microsoft Azure
 
 --------------------------------------------
 
@@ -25,6 +25,16 @@ To determine if Homebrew is already installed, check in the /usr/local directory
 For instructions on how to install Homebrew see their website [here](https://brew.sh/)
 
 
+Installing NodeJS and NPM
+--------------------------
+
+With Homebrew already installed execute the following command to install NodeJS and NPM: 
+
+```bash
+brew install node
+```
+
+
 Installing .NET Core SDK
 --------------------------
 
@@ -33,41 +43,50 @@ Instructions to install the .NET Cored SDK on Mac OS X can be found [here](https
 Follow all instructions including the steps to compile some test code to verify everything is configured correctly.
 
 
-Setting up a SQL Server database
+Setting up a MS SQL Server database
 --------------------------------
 
 ### Option 1: Installing SQL Server locally
 
 **To install Microsoft SQL Server locally your machine must have at least 3.25 gigabytes of RAM. If your machine has <= 3.25 GB of RAM you will not be able to install Microsoft SQL Server using this guide.**
 
-<fill me in>
+In order to run an instance of MS SQL Server locally on Mac OS X, you will have to install the Docker platform. Note docker requires CPU Hyper Threading, so your Mac hardware and/or VM must support this to proceed. Install the Kitematic tool to be able to view your Docker containers and then finally create an MS SQL Server instance.
 
-#### Install SQL Server command line tools
+#### Install Docker
+1. Via [Docker Website](https://docs.docker.com/docker-for-mac/install/#download-docker-for-mac)
+Choose “Get Docker for Mac (stable)” button, launch the disk image and follow the instructions
 
-You can install the SQL Server commandline tools with the following commands:
+2. Launch the Docker application after installed (if needed)
 
-<fill me in>
+3. Click Docker menu on top right dock and choose “Kitematic”
+
+4. Follow instructions to install Kitematic (if needed)
+
+#### Create a MS SQL Service instance within Docker
+
+To actually create the Docker image go to this [site](https://medium.com/@reverentgeek/sql-server-running-on-a-mac-3efafda48861#.44jr8jabz) and follow the instructions under the section "Get the Docker Image". This site has some good information and some Docker configuration you may want to take advantage of as well.
+
+See this [link](https://docs.microsoft.com/en-us/sql/linux/sql-server-linux-setup-docker) for a similar link to the one above, however this one is an official link from Microsoft. The above link has a lot more information but this is good to have in your back pocket.
+
 
 ### Option 2: Using Microsoft Azure to host a SQL Server DB for you
 Create a free trial Microsoft Azure account at https://azure.microsoft.com/en-us/free/
 
-After creating an account and subscribing to the freetrial service navigate to the Microsoft Azure portal. 
+After creating an account and subscribing to the free trial service navigate to the Microsoft Azure portal. 
 
 From the portal you can click on New(green plus sign) > Databases > SQL Database and begin to create the allReady database. 
 
-You can name your database whatever you'd like however for this guide we will be calling it 'allReadyDev'. When creating the database you will create a server for the database as well. Be sure to remember what your servername is as well as the admin account username and password. 
+You can name your database whatever you'd like however for this guide we will be calling it 'AllReady'. When creating the database you will create a server for the database as well. Be sure to remember what your server name is as well as the admin account username and password. 
 
 After creating the database and server it will be deployed and you will then be able to access it. 
 
+Install sql-cli (mssql) Command Line Tool for MS SQL Server
+----------------------------------------
 
-
-Installing NodeJS and NPM
---------------------------
-
-With Homebrew already installed execute the following command to install NodeJS and NPM: 
+Using NPM, run the following command to install the sql-cli command line tool:
 
 ```bash
-brew install node
+npm install -g sql-cli
 ```
 
 Installing Bower
@@ -80,11 +99,13 @@ npm install -g bower
 ```
 
 Building allReady
-=================
+------------------
 
-### Get the code
-To set up the allReady development environment you will need to get the code from github. If you plan to contribute to allReady you can first fork the repository so that you have your own personal copy of the codebase to work with. You can either choose to download your fork or a branch from the main repository. 
+### Overview
+To set up the allReady development environment you will need to retrieve the code from the allReady repository on GitHub. If you plan to contribute to allReady you can fork the repository so that you have your own personal copy of the codebase to work with. You can either choose to download your fork or a branch from the main repository. 
 
+
+### Install Git
 If you do not have Git installed, you can download and install from [here](https://git-scm.com/download/mac)
 
 
@@ -93,12 +114,12 @@ If you do not have Git installed, you can download and install from [here](https
 To download the source code, clone the repo with the following command:
 
 ```bash
-git clone <URL to repo>
+git clone <repo URL>
 ```
 
-### Buidling the Web-app
+### Building the Web-app
 
-After getting the code you can begin by restoring the project.
+After downloading a copy of the code you can begin by restoring the dependent packages for the project.
 
 Navigate into the top-level directory of the repo and complete a restore with the following command:
 
@@ -115,77 +136,32 @@ dotnet build
 ```
 
 
-## Setup the DB hosted locally
+## Database Configuration
 
-The connection string to the database needs to be tweaked in order to
-point at our SQL Server database.
+The connection string within the software to the database must be modified in order to
+point at and connect to our MS SQL Server.
 
-Note that SQL Server on Linux doesn't have integrated security, so you
-will need to create and specify a user to login to the DB with.
+It does not matter which user connection account is used with the database. If you create one on your own, assure that it has 'create database' permissions.
 
-To log into the Server Admin account (SA) use the password that you created when you installed SQL Server and ran the setup script.
-
-If you set up SQL Server for Linux, run the `sqlcmd` program and
-create a login and a user and give that user `CREATE DATABASE`
-permissions:
-
-```
-/opt/mssql-tools/bin/sqlcmd -U SA 
-1> create login AllReadyAdmin with password = 'p4ssw0rd!';
-2> go
-1> create user AllReadyAdmin for login AllReadyAdmin;
-2> go
-1> grant create database to AllReadyAdmin;
-2> go
-```
+### Configure the Database Connection
 
 While in allready/AllReadyApp/Web-App/Allready:
 
-Create a file locally called `config.Development.json` containing:
+Update the file config.json with replacing the default text with the following:
 
 ```
 {
   "Data": {
     "DefaultConnection": {
-      "ConnectionString": "Server=localhost;Database=AllReady;User ID=AllReadyAdmin;Password=p4ssw0rd!;MultipleActiveResultsets=true;"
+      "ConnectionString": "Server=<localhost or URL of database>;Database=AllReady;User ID=<user id>;Password=<password>;MultipleActiveResultsets=true;"
     },
     "HangfireConnection": {
-      "ConnectionString": "Server=localhost;Database=AllReady;User ID=AllReadyAdmin;Password=p4ssw0rd!;MultipleActiveResultsets=true;"
+      "ConnectionString": "Server=<localhost or URL of database>;Database=AllReady;User ID=<user id>;Password=<password>;MultipleActiveResultsets=true;"
     }
   }
 }
 ```
 
-Note we're using the `Development` environment so we'll need to prefix our commands with
-`ASPNETCORE_ENVIRONMENT=Development`
-
-
-## Setup the DB hosted using Microsoft Azure
-
-The connection string to the database needs to be tweaked in order to
-point at our SQL Server database.
-
-While in allready/AllReadyApp/Web-App/Allready:
-
-Create a file locally called `config.Development.json` containing:
-
-```
-{
-  "Data": {
-    "DefaultConnection": {
-      "ConnectionString": "Server=<location of azure server>;Database=AllReadyDev;User ID=<AdminLogin>;Password=<AdminPassword>;MultipleActiveResultsets=true;"
-    },
-    "HangfireConnection": {
-      "ConnectionString": "Server=<location of azure server>;Database=AllReadyDev;User ID=<AdminLogin>;Password=<AdminPassword>;MultipleActiveResultsets=true;"
-    }
-  }
-}
-```
-
-Note we're using the `Development` environment so we'll need to prefix our commands with
-`ASPNETCORE_ENVIRONMENT=Development`
-
-Additionally, be sure to add a rule to the firewall settings for the azure DB to allow the ipaddress of the machine you are running allready on. 
 
 ## Building NPM and Bower packages
 
@@ -198,7 +174,7 @@ bower install
 
 ## Running the web-app
 
-Now, from within allready/AllReadyApp/Web-App/Allready run the app with:
+From within allready/AllReadyApp/Web-App/Allready run the app with:
 
 ```
 ASPNETCORE_ENVIRONMENT=Development dotnet run
@@ -206,30 +182,8 @@ ASPNETCORE_ENVIRONMENT=Development dotnet run
 
 Setting the environment variable `ASPNETCORE_ENVIRONMENT=Development` gives us more useful error messages in the app for diagnosis during development.
 
+To access the web app, navigate to the following URL via your browser: [http://localhost:5000](http://localhost:5000)
+
 ## Troubleshooting
 
-### Central Standard Time issue
-
-If you are getting errors such as:
-
-> The time zone ID 'Central Standard Time' was not found on the local computer.
-
-then try running a find and replace on the code, with
-`Central Standard Time` being replaced to `GMT`.
-This is just a temporary fix until the main repo is updated
-to resolve this issue.
-
-### Bad CSS
-
-If your front-end dependencies seem mangled, from within the ./AllReadyApp/Web-App/AllReady/:
-
-```
-npm install
-bower install
-gulp clean
-gulp min
-```
-
-### Errors and exceptions stating 'The keyword 'integrated security' is not supported on this platform.'
-
-Be sure that when you try to run the web application from the command line you prefix all commands with `ASPNETCORE_ENVIRONMENT=Development` so that your config.Development.json file is read and loaded. In that file the credentials that you supplied are used to connect to the database which is required when accessing a SQL server DB from linux. 
+Please fill this in as trouble arises
