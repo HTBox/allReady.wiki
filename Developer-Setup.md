@@ -23,34 +23,4 @@ Please see [[Running on Linux]] for advice on getting set up on Linux.
 
 ## Running on a Mac
 
-**Prerequisites:**
-* DotNetCore SDK
-* Microsoft Sql Server
-    * The easiest way to install this on a Mac is to use docker. Installation instructions can be found [here](https://docs.microsoft.com/en-us/sql/linux/sql-server-linux-setup-docker)
-* NodeJS / NPM
-* Bower
-    `npm install -g bower`
-
-**Getting Started:**
-
-1. Download the source code.
-2. Find and open `./AllReadyApp/Web-App/AllReady/config.json`. Then look for the following Json properties:
-
-    ````
-    "DefaultConnection": {
-      "ConnectionString": "Server=(localdb)\\MSSQLLocalDB;Database=AllReady;Integrated Security=true;MultipleActiveResultsets=true;"
-    },
-    "HangfireConnection": {
-      "ConnectionString": "Server=(localdb)\\MSSQLLocalDB;Database=AllReady;Integrated Security=true;MultipleActiveResultsets=true;"
-    },
-````
-
-    The ConnectionString needs to be updated so it can connect to your Sql Database. If you followed the instructions above to install Sql Server using Docker, then you can replace you're connection string to the following: `"Server=localhost;Database=AllReady;User=sa;Password=<YourStrong!Passw0rd>;MultipleActiveResultsets=true;"`
-
-3. Point a terminal window to the following path within the repository: `./AllReadyApp/Web-App/AllReady/`
-    * Install NPM packages using `npm install`
-    * Install Bower packages using `bower install`
-    * Restore NuGet packages using `dotnet restore`
-    * Run the application using `dotnet run`
-
-4. Open a browser and navigate to [http://localhost:5000](http://localhost:5000)
+Please see [[Running on Mac OS X]] for advice on getting set up on Linux.
