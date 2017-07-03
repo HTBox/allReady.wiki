@@ -23,4 +23,4 @@ Please see [[Running on Linux]] for advice on getting set up on Linux.
 
 ## Running on a Mac
 
-Please see [[Running on Mac OS X]] for advice on getting set up on Linux.
+Please see [[Running on Mac OS X]] for advice on getting set up on Mac.
