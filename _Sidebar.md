@@ -12,4 +12,6 @@ Alternate Platforms: [Linux](https://github.com/HTBox/allReady/wiki/Running-on-L
 
 [Solution Architecture](https://github.com/HTBox/allReady/wiki/Solution-architecture)
 
+---
 
+[Meetings](https://github.com/HTBox/allReady/wiki/Meeting-Notes)
