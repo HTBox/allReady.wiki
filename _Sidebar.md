@@ -8,7 +8,7 @@
 
 [Important Discussions](https://github.com/HTBox/allReady/wiki/Important-Discussions)
 
-Alternate Platforms: [Linux](https://github.com/HTBox/allReady/wiki/Running-on-Linux) [Mac](https://github.com/HTBox/allReady/wiki/Running-on-Mac-OS-X)
+Alternate Platforms: [Linux](https://github.com/HTBox/allReady/wiki/Running-on-Linux) | [Mac](https://github.com/HTBox/allReady/wiki/Running-on-Mac-OS-X)
 
 [Solution Architecture](https://github.com/HTBox/allReady/wiki/Solution-architecture)
 
