@@ -17,6 +17,8 @@ During the installation ensure the following individual **components** are selec
 
 **Note:** for a complete list of Visual Studio Components and Workloads see [https://docs.microsoft.com/en-us/visualstudio/install/workload-and-component-ids](https://docs.microsoft.com/en-us/visualstudio/install/workload-and-component-ids)
 
+**Note:** Have you worked on the allReady app in the past? If so, this note is for you. Does the solution build fail to run? Do you see a runtime error **"HTTP Error 502.5 Process Failure"**? Check your local user directory C:\Users\<userid> for a local already .mdf and/or .ldf; delete these files. They will be rebuilt when the app is run. If your curious about the why, debug the application from Visual Studio and you'll see the root cause in the thrown exception. 
+
 3. Open the AllReady Solution
 
 4. Clean the solution
