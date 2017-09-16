@@ -223,29 +223,21 @@ git clone https://github.com/<Your Username>/allReady.git
 
 ### Buidling the Web-app
 
-After getting the code you can begin by restoring the project.
-
-Navigate into the top-level directory and do a restore:
-
-```
-cd AllReady
-dotnet restore
-```
-
-Then navigate into the AllReadyApp.Core and build.
+After getting the code you can begin by building AllReadyApp.Core.
 
 ```
 cd AllReadyApp/AllReadyApp.Core
+dotnet restore
 dotnet build
 ```
 
-Now build the webapp:
+Then build the webapp:
 
 ```
 cd ../Web-App/AllReady
+dotnet restore
 dotnet build
 ```
-
 
 ## Setup the DB hosted locally
 
