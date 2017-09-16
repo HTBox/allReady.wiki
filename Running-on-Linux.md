@@ -18,7 +18,7 @@ Required Dependencies
 Installing .NET Core SDK
 --------------------------
 
-## Ubuntu variants
+## Ubuntu
 
 Instructions for installing .NET Core on Ubuntu linux from microsoft can be found [here](https://www.microsoft.com/net/core#linuxubuntu).
 
@@ -140,6 +140,8 @@ After creating the database and server it will be deployed and you will then be 
 Installing NodeJS and NPM
 --------------------------
 
+## Ubuntu
+
 NodeJS and NPM can be installed by adding the nodejs PPA and using apt-get. More detailed instructions can be found [here](https://tecadmin.net/install-latest-nodejs-npm-on-ubuntu/)
 
 1. Add nodejs PPA and update apt-get sources
@@ -156,6 +158,25 @@ sudo apt-get update
 sudo apt-get install nodejs
 ```
 
+## Fedora
+
+nodejs is supported in the official Fedora repositories from Fedora 18.x onwards.
+
+```bash
+# Install nodejs and npm
+sudo dnf install nodejs npm
+
+# Update npm to the latest version, as the Fedora repositories often lag behind
+sudo npm install -g install
+```
+
+## Arch
+
+The official Arch repositories are kept up to date with the latest node.js and npm releases
+
+```bash
+sudo pacman -S nodejs npm
+```
 
 Installing Bower
 ----------------
