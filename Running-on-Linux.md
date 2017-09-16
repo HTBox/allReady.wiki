@@ -284,32 +284,24 @@ Note we're using the `Development` environment so we'll need to prefix our comma
 `ASPNETCORE_ENVIRONMENT=Development`
 
 
-## Setup the DB hosted using Microsoft Azure
+## Setup the DB hosted using an external SQL Server instance
 
-The connection string to the database needs to be tweaked in order to
-point at our SQL Server database.
-
-While in allready/AllReadyApp/Web-App/Allready:
-
-Create a file locally called `config.Development.json` containing:
+While in `allready/AllReadyApp/Web-App/Allready`, open `appsettings.json` and update the following lines with the relevant connection strings for your SQL Server instance:
 
 ```
-{
   "Data": {
     "DefaultConnection": {
       "ConnectionString": "Server=<location of azure server>;Database=AllReadyDev;User ID=<AdminLogin>;Password=<AdminPassword>;MultipleActiveResultsets=true;"
     },
     "HangfireConnection": {
       "ConnectionString": "Server=<location of azure server>;Database=AllReadyDev;User ID=<AdminLogin>;Password=<AdminPassword>;MultipleActiveResultsets=true;"
-    }
-  }
-}
+    },
 ```
 
 Note we're using the `Development` environment so we'll need to prefix our commands with
 `ASPNETCORE_ENVIRONMENT=Development`
 
-Additionally, be sure to add a rule to the firewall settings for the azure DB to allow the ipaddress of the machine you are running allready on. 
+If you are using SQL Azure, be sure to also add a rule to the firewall settings for your SQL Azure instance to allow the IP address of your development machine. 
 
 ## Building NPM and Bower packages
 
