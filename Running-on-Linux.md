@@ -57,8 +57,6 @@ sudo dnf install dotnet-sdk-2.0
 sudo dnf install dotnet-runtime-2.0
 ```
 
-$ 
-
 ## Arch
 
 .Net Core is most easily installed through AUR.
