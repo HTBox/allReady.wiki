@@ -167,7 +167,7 @@ nodejs is supported in the official Fedora repositories from Fedora 18.x onwards
 sudo dnf install nodejs npm
 
 # Update npm to the latest version, as the Fedora repositories often lag behind
-npm install -g install
+npm install -g npm
 ```
 
 ## Arch
