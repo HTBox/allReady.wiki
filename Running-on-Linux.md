@@ -18,6 +18,8 @@ Required Dependencies
 Installing .NET Core SDK
 --------------------------
 
+## Ubuntu variants
+
 Instructions for installing .NET Core on Ubuntu linux from microsoft can be found [here](https://www.microsoft.com/net/core#linuxubuntu).
 
 For Ubuntu 16.04 run each of these commands in a terminal:
@@ -40,6 +42,34 @@ Additionally install Microsfot.NETCore.App version 1.0.3.
 sudo apt-get install dotnet-sharedframework-microsoft.netcore.app-1.0.3
 ```
 
+## Fedora
+
+.NET Core falls short of several requirements for addition to the official Fedora repositories (namely around prebuilt binaries and bundled dependencies). The .NET SIG (Special Interest Group) maintains a repository of unofficial packages which can be installed through COPR.
+
+```bash
+# Add the .NET SIG repository
+sudo dnf copr enable @dotnet-sig/dotnet
+
+# Install .NET Core SDK
+sudo dnf install dotnet-sdk-2.0
+
+# Install .NET Core run-time
+sudo dnf install dotnet-runtime-2.0
+```
+
+$ 
+
+## Arch
+
+.Net Core is most easily installed through AUR.
+
+```bash
+# Install latest .Net Core runtime
+yaourt dotnet
+
+# Install .NET Core SDK
+yaourt dotnet-sdk-2.0
+```
 
 Setting up a SQL Server database
 --------------------------------
