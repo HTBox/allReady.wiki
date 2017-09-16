@@ -160,7 +160,7 @@ sudo apt-get install nodejs
 
 ## Fedora
 
-nodejs is supported in the official Fedora repositories from Fedora 18.x onwards.
+nodejs is supported in the official Fedora repositories from Fedora 18.x onwards, but packages are horribly out of date and the experience can be described as unstable at best.
 
 ```bash
 # Install nodejs and npm
@@ -168,6 +168,22 @@ sudo dnf install nodejs npm
 
 # Update npm to the latest version, as the Fedora repositories often lag behind
 sudo npm install -g npm
+```
+
+A better approach is to use [nvm](https://github.com/creationix/nvm) (Node Version Manager). NOTE: this assumes you are using bash. Instructions will vary if using zsh/fish/etc
+
+```bash
+# Install nvm
+curl -o- https://raw.githubusercontent.com/creationix/nvm/v0.33.4/install.sh | bash
+
+# Reload shell configuration
+source ~/.bashrc
+
+# Install latest node.js
+nvm install node
+
+# Install latest npm
+npm instal -g npm
 ```
 
 ## Arch
