@@ -1,7 +1,7 @@
 Development Installation Instructions for allReady 
 ======================================
 
-This installation guide was built and tested for Ubuntu 16.04 with the latest updates as of March 6th 2017 and should work with future version of Ubuntu
+This installation guide was originally written targetting Ubuntu 16.04 but has not been updated for Ubuntu since then and was last confirmed not working. Instructions for Fedora and Arch have been tested and working as of September 2017.
 
 Required Dependencies
 ---------------------
