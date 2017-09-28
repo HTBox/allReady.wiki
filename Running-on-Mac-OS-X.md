@@ -78,7 +78,10 @@ From the portal you can click on New(green plus sign) > Databases > SQL Database
 
 You can name your database whatever you'd like however for this guide we will be calling it 'AllReady'. When creating the database you will create a server for the database as well. Be sure to remember what your server name is as well as the admin account username and password. 
 
-After creating the database and server it will be deployed and you will then be able to access it. 
+After creating the database and server it will be deployed.
+To access it from your machine select the database server in the Azure portal, click on overview and then click Set Server Firewall. Then click Add Client IP to add a firewall rule to allow your IP to access the database.
+Click save and wait for up to 5 minutes for the changes to take effect.
+You will then be able to access the database.
 
 Install sql-cli (mssql) Command Line Tool for MS SQL Server
 ----------------------------------------
