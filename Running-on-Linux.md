@@ -6,10 +6,10 @@ This installation guide was originally written targetting Ubuntu 16.04 but has n
 Required Dependencies
 ---------------------
 
-- Dotnet Core SDK
-- Microsoft SQL Server\*
-- NodeJS/NPM
-- Bower
+- [Dotnet Core SDK](#installing-net-core-sdk)
+- [Microsoft SQL Server\*](#setting-up-a-sql-server-database)
+- [NodeJS/NPM](#installing-nodejs-and-npm)
+- [Bower](#installing-bower)
 
 \* Microsoft SQL Server is optional if you choose to use a database hosted using Microsoft Azure
 
