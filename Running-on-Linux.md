@@ -142,7 +142,7 @@ NodeJS and NPM can be installed by adding the nodejs PPA and using apt-get. More
 
 ```bash
 sudo apt-get install python-software-properties
-curl -sL https://deb.nodesource.com/setup_7.x | sudo -E bash -
+curl -sL https://deb.nodesource.com/setup_6.x | sudo -E bash -
 sudo apt-get update
 ```
 
