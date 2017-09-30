@@ -33,7 +33,7 @@ sudo apt-get update
 These commands update your local package lists. Then install the .NET Core by running: 
 
 ```bash
-sudo apt-get install dotnet-dev-1.0.0-preview2.1-003177
+sudo apt-get install dotnet-sdk-2.0.0
 ```
 
 Additionally install Microsfot.NETCore.App version 1.0.3.
@@ -104,7 +104,7 @@ sudo apt-get update
 sudo apt-get install -y mssql-server
 ```
 
-4. After the package installation finishes, run mssql-conf setup and follow the prompts. Make sure to specify a strong password for the SA account (Minimum length 8 characters, including uppercase and lowercase letters, base 10 digits and/or non-alphanumeric symbols).
+4. After the package installation finishes, run `mssql-conf setup` and follow the prompts. Make sure to specify a strong password for the SA account (Minimum length 8 characters, including uppercase and lowercase letters, base 10 digits and/or non-alphanumeric symbols).
 
 ```bash
 sudo /opt/mssql/bin/mssql-conf setup
@@ -261,11 +261,11 @@ permissions:
 2> go
 1> grant create database to AllReadyAdmin;
 2> go
+1> exit
 ```
 
-While in allready/AllReadyApp/Web-App/Allready:
-
-Create a file locally called `config.Development.json` containing:
+Next `cd` into the `allready/AllReadyApp/Web-App/Allready` directory.  
+Create a file locally called `appsettings.Development.json ` containing:
 
 ```
 {
@@ -286,7 +286,7 @@ Note we're using the `Development` environment so we'll need to prefix our comma
 
 ## Setup the DB hosted using an external SQL Server instance
 
-While in `allready/AllReadyApp/Web-App/Allready`, open `appsettings.json` and update the following lines with the relevant connection strings for your SQL Server instance:
+While in `allready/AllReadyApp/Web-App/Allready`, create a file named `appsettings.Development.json` and update the following lines with the relevant connection strings for your SQL Server instance:
 
 ```
   "Data": {
@@ -348,4 +348,4 @@ gulp min
 
 ### Errors and exceptions stating 'The keyword 'integrated security' is not supported on this platform.'
 
-Be sure that when you try to run the web application from the command line you prefix all commands with `ASPNETCORE_ENVIRONMENT=Development` so that your config.Development.json file is read and loaded. In that file the credentials that you supplied are used to connect to the database which is required when accessing a SQL server DB from linux. 
+Be sure that when you try to run the web application from the command line you prefix all commands with `ASPNETCORE_ENVIRONMENT=Development` so that your `appsettings.Development.json ` file is read and loaded. In that file the credentials that you supplied are used to connect to the database which is required when accessing a SQL server DB from linux. 
