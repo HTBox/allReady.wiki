@@ -36,12 +36,6 @@ These commands update your local package lists. Then install the .NET Core by ru
 sudo apt-get install dotnet-sdk-2.0.0
 ```
 
-Additionally install Microsfot.NETCore.App version 1.0.3.
-
-```bash
-sudo apt-get install dotnet-sharedframework-microsoft.netcore.app-1.0.3
-```
-
 ## Fedora
 
 .NET Core falls short of several requirements for addition to the official Fedora repositories (namely around prebuilt binaries and bundled dependencies). The .NET SIG (Special Interest Group) maintains a repository of unofficial packages which can be installed through COPR.
