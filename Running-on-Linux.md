@@ -9,7 +9,6 @@ Required Dependencies
 - [Dotnet Core SDK](#installing-net-core-sdk)
 - [Microsoft SQL Server\*](#setting-up-a-sql-server-database)
 - [NodeJS/NPM](#installing-nodejs-and-npm)
-- [Bower](#installing-bower)
 
 \* Microsoft SQL Server is optional if you choose to use a database hosted using Microsoft Azure
 
@@ -188,15 +187,6 @@ The official Arch repositories are kept up to date with the latest node.js and n
 sudo pacman -S nodejs npm
 ```
 
-Installing Bower
-----------------
-
-With NPM installed we can install Bower using
-
-```bash
-sudo npm install -g bower
-```
-
 Building allReady
 =================
 
@@ -297,13 +287,12 @@ Note we're using the `Development` environment so we'll need to prefix our comma
 
 If you are using SQL Azure, be sure to also add a rule to the firewall settings for your SQL Azure instance to allow the IP address of your development machine. 
 
-## Building NPM and Bower packages
+## Building NPM packages
 
 From within `./AllReadyApp/Web-App/AllReady/` run:
 
 ```bash
 npm install
-bower install
 ```
 
 ## Running the web-app
@@ -335,9 +324,6 @@ If your front-end dependencies seem mangled, from within the ./AllReadyApp/Web-A
 
 ```
 npm install
-bower install
-gulp clean
-gulp min
 ```
 
 ### Errors and exceptions stating 'The keyword 'integrated security' is not supported on this platform.'
