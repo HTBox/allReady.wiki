@@ -11,7 +11,6 @@ Required Dependencies
 - Docker\*
 - Git
 - NodeJS/NPM
-- Bower
 
 \* \- Microsoft SQL Server and its dependencies are optional if you choose to use a database hosted using Microsoft Azure
 
@@ -92,15 +91,6 @@ Using NPM, run the following command to install the sql-cli command line tool:
 npm install -g sql-cli
 ```
 
-Installing Bower
-----------------
-
-With NPM already installed execute the following command to install Bower
-
-```bash
-npm install -g bower
-```
-
 Building allReady
 ------------------
 
@@ -166,13 +156,12 @@ Update the file config.json with replacing the default text with the following:
 ```
 
 
-## Building NPM and Bower packages
+## Building NPM packages
 
 From within `./AllReadyApp/Web-App/AllReady/` run:
 
 ```bash
 npm install
-bower install
 ```
 
 ## Running the web-app
