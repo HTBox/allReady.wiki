@@ -142,7 +142,7 @@ After downloading a copy of the code you can begin by restoring the dependent pa
 Navigate into the top-level directory of the repo and complete a restore with the following command:
 
 ```
-cd AllReady
+cd AllReadyApp
 dotnet restore AllReadyWebOnly.sln
 ```
 
