@@ -143,7 +143,7 @@ Navigate into the top-level directory of the repo and complete a restore with th
 
 ```
 cd AllReady
-dotnet restore
+dotnet restore AllReadyWebOnly.sln
 ```
 
 Now build the webapp:
