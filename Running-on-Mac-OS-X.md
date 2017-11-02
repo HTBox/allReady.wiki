@@ -12,7 +12,7 @@ Required Dependencies
 - Git
 - NodeJS/NPM
 
-\* \- Microsoft SQL Server and its dependencies are optional if you choose to use a database hosted using Microsoft Azure
+\* \- Microsoft SQL Server and its dependencies are optional if you choose to use a database hosted using Microsoft Azure or alternatively you can run SQL Server in a linux docker container.
 
 --------------------------------------------
 
