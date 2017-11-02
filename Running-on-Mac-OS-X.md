@@ -52,8 +52,8 @@ Setting up a MS SQL Server database
 In order to run an instance of MS SQL Server locally on Mac OS X, you will have to install the Docker platform. Note docker requires CPU Hyper Threading, so your Mac hardware and/or VM must support this to proceed. Install the Kitematic tool to be able to view your Docker containers and then finally create an MS SQL Server instance.
 
 #### Install Docker
-1. Via [Docker Website](https://docs.docker.com/docker-for-mac/install/#download-docker-for-mac)
-Choose “Get Docker for Mac (stable)” button, launch the disk image and follow the instructions
+1. Via [Docker Website](https://www.docker.com/community-edition#/download)
+Launch the disk image and follow the instructions
 
 2. Launch the Docker application after installed (if needed)
 
@@ -63,7 +63,32 @@ Choose “Get Docker for Mac (stable)” button, launch the disk image and follo
 
 #### Create a MS SQL Service instance within Docker
 
-To actually create the Docker image go to this [site](https://medium.com/@reverentgeek/sql-server-running-on-a-mac-3efafda48861#.44jr8jabz) and follow the instructions under the section "Get the Docker Image". This site has some good information and some Docker configuration you may want to take advantage of as well.
+1. Configure the docker preferences so that the memory for new docker containers is at least 3.2GB.
+This is required for SQL Server to run: https://docs.docker.com/docker-for-mac/#advanced
+Go to the SQL Server for Linux image page for more details: https://store.docker.com/community/images/microsoft/mssql-server-linux
+
+2. Download the SQL Server Linux docker image:
+
+`docker pull microsoft/mssql-server-linux`
+
+3. Create a container named allready_sqlserver:
+
+`docker run --name allReady_sqlserver -e 'ACCEPT_EULA=Y' -e 'SA_PASSWORD=yourStrong(!)Password' -p 1433:1433 -d microsoft/mssql-server-linux:latest`
+
+4. Run SQLCMD to create the database:
+
+`docker exec -it allReady_sqlserver /opt/mssql-tools/bin/sqlcmd -S localhost -U sa -P yourStrong(!)Password`
+`>create database allreadydb`
+`>GO`
+`>`
+
+5. Update the connection strings in appsettings.json in the source code of the web application:
+
+      `"ConnectionString": "Server=tcp:localhost,1433;Initial Catalog=allreadydb;Persist Security Info=False;User ID=sa;Password=yourStrong(!)Password;MultipleActiveResultSets=False;Encrypt=True;TrustServerCertificate=True;Connection Timeout=30;"`
+
+Note that you need to make sure you set TrustServerCertificate=True
+
+For more detailed information go to this [site](https://medium.com/@reverentgeek/sql-server-running-on-a-mac-3efafda48861#.44jr8jabz) and follow the instructions under the section "Get the Docker Image". This site has some good information and some Docker configuration you may want to take advantage of as well.
 
 See this [link](https://docs.microsoft.com/en-us/sql/linux/sql-server-linux-setup-docker) for a similar link to the one above, however this one is an official link from Microsoft. The above link has a lot more information but this is good to have in your back pocket.
 
