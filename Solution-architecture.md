@@ -13,7 +13,7 @@ The allReady application is implemented as a Visual Studio 2015 solution that co
 
 ### Web Application
 
-An [ASP.NET Core](http://www.asp.net/core) web application provides the front-end web experience for volunteers accessing the allReady web site and the portal used by administrators. The site is powered by ASP.NET Core 1.0 using .NET Core 1.0. Here's the landing page for the web site: 
+An [ASP.NET Core](http://www.asp.net/core) web application provides the front-end web experience for volunteers accessing the allReady web site and the portal used by administrators. The site is powered by ASP.NET Core 2.0 using .NET Core 2.0. Here's the landing page for the web site: 
 
 ![allReady web portal](https://github.com/HTBox/allReady/raw/master/docs/media/all-ready-web-app-homepage.jpg)
 
@@ -31,7 +31,7 @@ The same ASP.NET Core project also exposes a set of Web APIs which are part of t
 
 #### Data layer
 
-Data is stored in a database that is accessed by the ASP.NET application using Entity Framework Core 1.0. 
+Data is stored in a database that is accessed by the ASP.NET application using Entity Framework Core 2.0. 
 
 #### Cloud services
 
