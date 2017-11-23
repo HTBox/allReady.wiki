@@ -5,13 +5,13 @@ In allReady we represent the "tenants" of the application as Organizations. An e
 A campaign is the top level of management for a focused initiative. In our pilots for example this could be the deployment of free smoke alarms within a defined region or geography. An Organization can create and manage one or more campaigns within allReady.
 
 # Event #
-Events allow components of a campaign to start to be broken down into logical and time bounded units. An Campaign is likely to have multiple events through it's lifetime. For example, there may be an Event to raise awareness of a campaign and with a goal of signing up volunteers for future events. This type of event is considered a "Rally" event. The second type of event is an "Itinerary" event which includes the ability to manage more complex deployments. Itinerary events are designed to support enhanced planning of external requests, with assignments to teams of volunteers.
+Events allow components of a campaign to start to be broken down into logical and time bounded units. A Campaign is likely to have multiple events through its lifetime. For example, there may be an Event to raise awareness of a campaign and with a goal of signing up volunteers for future events. This type of event is considered a "Rally" event. The second type of event is an "Itinerary" event which includes the ability to manage more complex deployments. Itinerary events are designed to support enhanced planning of external requests, with assignments to teams of volunteers.
 
 # Volunteer Task #
 Any Event can have one or more Tasks defined. This allows the granular planning of the Event act ivies. For a Rally Event this could include a task to setup at the start of the event, a task to recruit volunteers and a task to clean up after the event. This allows finer management of the event. Tasks are the unit of signup for volunteers.
 
 # Volunteer #
-A volunteer is a user signup to allReady who has volunteered for a task. Any signed up user can volunteer if their skill-set matches the requirements of the task.
+A volunteer is a user signed up to allReady who has volunteered for a task. Any signed up user can volunteer if their skill-set matches the requirements of the task.
 
 # Skill #
 A skill is defined as an ability or qualification that a volunteer can possess. Examples include driver, electrician etc. Users can define their skills and Organization admins can scope tasks to given skills to aid in ensuring the right people volunteer for the right tasks.
