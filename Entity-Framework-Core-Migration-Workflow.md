@@ -1,4 +1,4 @@
-#Working with Migrations on AllReady
+# Working with Migrations on AllReady
 
 If you are going to be making changes to the database you'll need to make use of EF Core migrations. 
 
