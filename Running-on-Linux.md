@@ -10,7 +10,7 @@ Required Dependencies
 - [Microsoft SQL Server\*](#setting-up-a-sql-server-database)
 - [NodeJS/NPM](#installing-nodejs-and-npm)
 
-\* Microsoft SQL Server is optional if you choose to use a database hosted using Microsoft Azure
+\* Microsoft SQL Server is optional if you choose to use a database hosted using Microsoft Azure. Alternatively you can run Microsoft SQL Server in a docker container to reduce the setup steps required.
 
 --------------------------------------------
 
@@ -129,6 +129,10 @@ From the portal you can click on New(green plus sign) > Databases > SQL Database
 You can name your database whatever you'd like however for this guide we will be calling it 'allReadyDev'. When creating the database you will create a server for the database as well. Be sure to remember what your servername is as well as the admin account username and password. 
 
 After creating the database and server it will be deployed and you will then be able to access it. 
+
+### Option 3: Run Microsoft SQL Server inside a docker container
+
+The steps to install docker and create a SQL Server container are explained in the [MacOSX setup instructions](https://github.com/HTBox/allReady/wiki/Running-on-Mac-OS-X#option-1-installing-sql-server-locally). The steps for Linux are very similar other than the initial installation of docker.
 
 Installing NodeJS and NPM
 --------------------------
