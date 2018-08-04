@@ -5,6 +5,7 @@ This installation guide was built and tested for Mac OS X Sierra with the latest
 
 Required Dependencies
 ---------------------
+- XCode with Developer Tools
 - Homebrew
 - .NET Core SDK
 - Microsoft SQL Server\*
@@ -15,6 +16,11 @@ Required Dependencies
 \* \- Microsoft SQL Server and its dependencies are optional if you choose to use a database hosted using Microsoft Azure or alternatively you can run SQL Server in a linux docker container.
 
 --------------------------------------------
+Installing XCode
+---------------------
+
+Install XCode from the OSx App Store. Ensure you select Developer Tools when installing.
+
 
 Installing Homebrew
 ---------------------
